@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>CITY ANGELS - School Software PRO - By Muhammad Ahad</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+:root{--gold:#FFD600}
+body{background:#f0f0f0;color:#111}
+.top{background:#0a0a0a;color:#fff;padding:12px 14px;position:sticky;top:0;z-index:100;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.top-left{display:flex;gap:10px;align-items:center}.top-left img{width:42px;height:42px;border-radius:50%;object-fit:cover;background:#fff;border:2px solid var(--gold)}
+.top h1{font-size:16px;line-height:1.2}.top p{font-size:10px;color:var(--gold);letter-spacing:1px}
+.logo-btn{background:var(--gold);color:#000;border:none;padding:8px 12px;border-radius:20px;font-weight:900;font-size:11px;cursor:pointer;white-space:nowrap}
+.tabs{display:flex;gap:8px;max-width:980px;margin:12px auto;padding:0 12px;flex-wrap:wrap}
+.tabs button{flex:1;min-width:110px;padding:12px;border:none;border-radius:12px;font-weight:900;cursor:pointer;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.tabs button.on{background:#111;color:var(--gold)}
+.wrap{max-width:980px;margin:auto;padding:0 12px 20px}
+.card{background:#fff;border-radius:14px;padding:16px;margin-top:10px;box-shadow:0 2px 12px rgba(0,0,0,.06);overflow:hidden}
+.school-head{display:flex;gap:14px;align-items:center;border-bottom:3px double #111;padding-bottom:12px}
+.school-head img{width:78px;height:78px;object-fit:contain;border-radius:50%;border:2px solid #111;background:#fff;flex-shrink:0}
+.school-head h2{font-family:Georgia,serif;font-size:22px;line-height:1.2}.school-head p{font-size:12px;color:#555;margin-top:4px}
+label{font-size:11px;font-weight:800;display:block;margin-top:10px;color:#333}
+input,select,textarea{width:100%;padding:10px;border:1px solid #ddd;border-radius:9px;margin-top:4px;font-size:13px;background:#fafafa;max-width:100%}
+input:focus{border-color:#111;outline:none;background:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.btn{padding:12px 16px;border:none;border-radius:11px;font-weight:900;cursor:pointer;margin-top:12px;font-size:13px}
+.btn-y{background:var(--gold)}.btn-b{background:#111;color:#fff}.btn-g{background:#16a34a;color:#fff}.btn-r{background:#dc2626;color:#fff}
+.flex{display:flex;gap:10px;flex-wrap:wrap}
+.photo-box{width:105px;height:125px;border:2px dashed #aaa;border-radius:10px;display:grid;place-items:center;overflow:hidden;background:#f8f8f8;cursor:pointer;flex-shrink:0}
+.photo-box img{width:100%;height:100%;object-fit:cover}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:12px;table-layout:fixed}th,td{border:1px solid #bbb;padding:7px;text-align:center;word-wrap:break-word;overflow-wrap:break-word}th{background:#111;color:#fff;font-size:11px}
+td input{padding:7px;font-size:12px}
+.fee-box{border:2px solid #111;padding:12px;margin-top:12px;background:#fff;overflow:hidden;page-break-inside:avoid}
+.fee-head{display:flex;gap:12px;align-items:center;border-bottom:2px solid #111;padding-bottom:8px}.fee-head img{width:56px;height:56px;object-fit:contain;border-radius:50%;border:1px solid #111}
+.setting{background:#FFFDE7;border:1px dashed #EAB308;border-radius:12px;padding:12px;margin-top:10px}
+.foot{text-align:center;padding:16px;color:#888;font-size:12px;line-height:1.8}.sig{color:#111;font-weight:900;font-size:18px}
+.badge{background:#111;color:var(--gold);padding:7px 14px;border-radius:20px;font-weight:900;font-size:11px;display:inline-block}
+/* PRINT - PROFESSIONAL A4 */
+@media print{
+@page{size:A4;margin:10mm}
+body{background:#fff!important}.top,.tabs,.no-print,.foot,.setting{display:none!important}
+.wrap{max-width:100%!important;padding:0!important;margin:0!important}
+.card{box-shadow:none!important;border:none!important;border-radius:0!important;padding:0!important;margin:0!important}
+.print-only{display:block!important}
+.fee-box{border:1.5px solid #000!important;margin:0 0 10px 0!important}
+.fee-box:last-child{border-bottom:3px solid #000}
+table{font-size:11px}th,td{padding:6px}
+}
+.print-only{display:none}
+@media(max-width:600px){.row,.row3{grid-template-columns:1fr 1fr}.school-head h2{font-size:18px}.top h1{font-size:13px}}
+</style></head><body>
+<div class="top"><div class="top-left"><img id="topLogo" src="" style="display:none" onerror="this.style.display='none'"><div><h1 id="topSchoolName">CITY ANGELS GRAMMAR SCHOOL</h1><p>PRO SOFTWARE • DEVELOPED BY MUHAMMAD AHAD</p></div></div><button class="logo-btn" onclick="document.getElementById('logoInput').click()">🖼️ Logo Badlo</button></div>
+<input type="file" id="logoInput" accept="image/*" hidden onchange="uploadLogo(this)">
+
+<div class="tabs">
+<button id="t0" class="on" onclick="show(0)">⚙️ Setting / Logo</button>
+<button id="t1" onclick="show(1)">📝 Registration</button>
+<button id="t2" onclick="show(2)">👥 List</button>
+<button id="t3" onclick="show(3)">💰 Challan</button>
+<button id="t4" onclick="show(4)">📊 Result</button>
+</div>
+<div class="wrap">
+
+<!-- SETTING -->
+<div id="p0" class="card">
+<div class="school-head"><img id="headLogo" src="" onerror="this.src='https://via.placeholder.com/80?text=LOGO'"><div><h2 id="headSchoolName">CITY ANGELS GRAMMAR SCHOOL</h2><p id="headTag">First Unit Assessment • Session : 2018-2019 • Our Commitment Leads To Success</p><p style="font-size:11px">📍 North Karachi • ☎️ <span id="headPhone">0300-1234567</span></p></div></div>
+<div class="setting">
+<b>🏫 School Setting - Yahan se sab jagah naam / logo badlega + Print me bhi ayega</b>
+<label>School ka Naam</label><input id="setSchool" value="CITY ANGELS GRAMMAR SCHOOL" oninput="applySetting()">
+<label>School Slogan / Tagline</label><input id="setTag" value="Our Commitment Leads To Success" oninput="applySetting()">
+<div class="row"><div><label>Phone / Mobile</label><input id="setPhone" value="0300-1234567" oninput="applySetting()"></div><div><label>Session</label><input id="setSession" value="2018-2019" oninput="applySetting()"></div></div>
+<label>School Logo Upload Karo - Print me bhi ayega</label>
+<div class="flex"><button class="btn btn-y" onclick="document.getElementById('logoInput').click()">🖼️ Logo Upload Karo</button><button class="btn btn-r" onclick="removeLogo()">❌ Logo Hatayo</button></div>
+<p style="font-size:12px;color:#666;margin-top:8px">✅ Logo ek dafa upload karo, wo <b>Registration, Challan, Result, Print</b> - sab me khud aa jayega. Browser band karke kholo, logo save rahega.</p>
+</div>
+<div class="flex no-print"><button class="btn btn-g" onclick="window.print()">🖨️ Test Print - Dekho Logo Kaisa Lagega</button></div>
+</div>
+
+<!-- REGISTRATION -->
+<div id="p1" class="card" style="display:none">
+<div class="school-head"><img class="slogo" src=""><div><h2 class="sname">CITY ANGELS GRAMMAR SCHOOL</h2><p>Student's Registration Form • Administrator</p></div></div>
+<div class="flex" style="margin-top:12px"><div><label>Student Photo</label><div class="photo-box" onclick="document.getElementById('photoInput').click()"><span id="photoPrev">📷<br>Photo</span></div><input type="file" id="photoInput" accept="image/*" hidden onchange="previewPhoto(this)"></div>
+<div style="flex:1;min-width:220px">
+<div class="row"><div><label>GR No</label><input id="gr" placeholder="3"></div><div><label>Gender</label><select id="gender"><option>Boy</option><option>Girl</option></select></div></div>
+<label>Student Name</label><input id="sname" placeholder="HASSAN KAMRAN">
+<div class="row3"><div><label>Grade</label><select id="grade"><option>KG</option><option>Grade 1</option><option>Grade 2</option><option>Grade 3</option><option>Grade 4</option><option>Grade 5</option><option>Grade 6</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option><option>Grade 10</option></select></div><div><label>Section</label><select id="section"><option>A</option><option>B</option><option>C</option></select></div><div><label>DOB</label><input type="date" id="dob"></div></div>
+<div class="row"><div><label>Religion</label><select id="religion"><option>Islam</option><option>Christian</option><option>Other</option></select></div><div><label>Language</label><select id="lang"><option>Urdu</option><option>English</option></select></div></div>
+</div></div>
+<div class="row3"><div><label>Mobile #1</label><input id="m1" placeholder="0300-1234567"></div><div><label>Mobile #2</label><input id="m2"></div><div><label>Area</label><select id="area"><option>North Karachi</option><option>Gulshan</option><option>FB Area</option><option>Other</option></select></div></div>
+<label>Address</label><textarea id="addr" rows="2"></textarea>
+<div class="row"><div><label>Date Of Adm.</label><input type="date" id="doa"></div><div><label>Emergency</label><input id="emg" value="N/A"></div></div>
+<h3 style="text-align:left;margin-top:14px;border-bottom:1px solid #ddd;padding-bottom:6px">👨 Father Detail</h3>
+<div class="row3"><div><label>Father Name</label><input id="fname"></div><div><label>Occupation</label><input id="occ" placeholder="business"></div><div><label>Mobile</label><input id="fmob"></div></div>
+<div class="row3"><div><label>CNIC</label><input id="cnic" placeholder="42101-xxxxxxx-x"></div><div><label>Email</label><input id="email" value="N/A"></div><div><label>Van Driver</label><input id="van" value="N/S"></div></div>
+<h3 style="text-align:left;margin-top:14px;border-bottom:1px solid #ddd;padding-bottom:6px">💰 Fee Detail - Auto Total</h3>
+<div class="row3"><div><label>Registration</label><input type="number" id="f1" value="250" oninput="calcFee()"></div><div><label>Admission</label><input type="number" id="f2" value="2000" oninput="calcFee()"></div><div><label>Annual</label><input type="number" id="f3" value="2000" oninput="calcFee()"></div><div><label>Monthly</label><input type="number" id="f4" value="2300" oninput="calcFee()"></div><div><label>Lab</label><input type="number" id="f5" value="0" oninput="calcFee()"></div><div><label>Extra / Arrears</label><input type="number" id="f7" value="0" oninput="calcFee()"></div></div>
+<label>Total Fee</label><input id="totalFee" value="6250" readonly style="background:#FFF9C4;font-weight:900;font-size:16px">
+<div class="flex no-print"><button class="btn btn-y" onclick="saveStudent()">➕ SAVE Student</button><button class="btn btn-b" onclick="clearForm()">🔄 Clear</button><button class="btn btn-g" onclick="window.print()">🖨️ Print Form</button></div><p id="msg" style="color:green;font-size:12px;margin-top:8px"></p>
+</div>
+
+<!-- LIST -->
+<div id="p2" class="card" style="display:none">
+<h2 style="text-align:center">Student List</h2><p style="text-align:center;font-size:12px;color:#666">Total: <span id="count">0</span></p>
+<input id="search" placeholder="🔍 Search - Naam / GR No..." oninput="renderList()">
+<div style="overflow-x:auto"><table><thead><tr><th>GR</th><th>Name</th><th>Father</th><th>Grade</th><th>Sec</th><th>Mobile</th><th>Fee</th><th>Action</th></tr></thead><tbody id="tbody"></tbody></table></div>
+<div class="flex no-print"><button class="btn btn-g" onclick="window.print()">🖨️ Print List</button><button class="btn btn-r" onclick="clearAll()">🗑️ Sab Delete</button></div>
+</div>
+
+<!-- CHALLAN -->
+<div id="p3" style="display:none">
+<div class="card no-print"><h2 style="text-align:center">Fee Challan Generator</h2>
+<label>Student</label><select id="challanStudent" onchange="calcChallan()"></select>
+<div class="row3"><div><label>Month</label><select id="cmonth"><option>October</option><option>November</option><option>December</option><option>January</option></select></div><div><label>Arrears</label><input type="number" id="arrears" value="6300" oninput="calcChallan()"></div><div><label>Late Fee</label><input type="number" id="latefee" value="300" oninput="calcChallan()"></div></div>
+<div class="row3"><div><label>Tution Fee</label><input type="number" id="tution" value="2100" oninput="calcChallan()"></div><div><label>Other</label><input type="number" id="otherCh" value="0" oninput="calcChallan()"></div><div><label>Due Date</label><input type="date" id="due"></div></div>
+<div class="flex"><button class="btn btn-y" onclick="calcChallan()">🔄 Calculate</button><button class="btn btn-g" onclick="window.print()">🖨️ Print Challan - 2 Copies</button></div></div>
+<div id="challanOut"></div>
+</div>
+
+<!-- RESULT -->
+<div id="p4" style="display:none">
+<div class="card no-print"><h2 style="text-align:center">Result Card Generator</h2>
+<label>Student</label><select id="resultStudent" onchange="fillResult()"></select>
+<table><thead><tr><th>Subject</th><th>Obtained</th><th>Total</th><th>X</th></tr></thead><tbody id="subBody"></tbody></table>
+<div class="flex"><button class="btn btn-y" onclick="addSub()">➕ Subject</button><button class="btn btn-g" onclick="genResult()">📊 Result Banao</button><button class="btn btn-b" onclick="window.print()">🖨️ Print Result</button></div></div>
+<div id="resultOut"></div>
+</div>
+
+</div>
+<div class="foot"><b>⭐ DEVELOPED BY MUHAMMAD AHAD ⭐</span></div>
+<script>
+let students=JSON.parse(localStorage.getItem('cags2_students')||'[]');
+let SET=JSON.parse(localStorage.getItem('cags2_set')||'{"school":"CITY ANGELS GRAMMAR SCHOOL","tag":"Our Commitment Leads To Success","phone":"0300-1234567","session":"2018-2019","logo":""}');
+if(!students.length){students=[{gr:'1',name:'NAIMA IBRAHIM',father:'IBRAHIM',grade:'KG',section:'A',mob:'0300-1234567',total:8700},{gr:'79',name:'MERAB ATIF',father:'ATIF KAMRAN',grade:'Grade 5',section:'A',mob:'',total:6250},{gr:'3',name:'HASSAN KAMRAN',father:'KAMRAN ARSHAD',grade:'KG',section:'A',mob:'',total:6250}];}
+let photoData='';
+function saveAll(){localStorage.setItem('cags2_students',JSON.stringify(students));localStorage.setItem('cags2_set',JSON.stringify(SET));}
+function show(n){[0,1,2,3,4].forEach(i=>{document.getElementById('p'+i).style.display=i===n?'block':'none';document.getElementById('t'+i).classList.toggle('on',i===n);});if(n===2)renderList();if(n===3)fillChallanSelect();if(n===4)fillResultSelect();}
+function uploadLogo(el){let r=new FileReader();r.onload=e=>{SET.logo=e.target.result;saveAll();applySetting();alert('✅ Logo Save Ho Gaya! Ab Print me bhi ayega');};r.readAsDataURL(el.files[0]);}
+function removeLogo(){SET.logo='';saveAll();applySetting();}
+function applySetting(){
+SET.school=document.getElementById('setSchool').value;SET.tag=document.getElementById('setTag').value;SET.phone=document.getElementById('setPhone').value;SET.session=document.getElementById('setSession').value;saveAll();
+document.getElementById('topSchoolName').innerText=SET.school;document.getElementById('headSchoolName').innerText=SET.school;document.getElementById('headTag').innerText='Session : '+SET.session+' • '+SET.tag;document.getElementById('headPhone').innerText=SET.phone;
+document.querySelectorAll('.sname').forEach(e=>e.innerText=SET.school);
+let logos=document.querySelectorAll('.slogo,#headLogo,#topLogo');logos.forEach(im=>{if(SET.logo){im.src=SET.logo;im.style.display='block';}else{im.src='https://via.placeholder.com/80?text='+encodeURIComponent(SET.school.slice(0,2));if(im.id==='topLogo')im.style.display='none';}});
+calcChallan(); if(document.getElementById('resultOut').innerHTML) genResult();
+}
+function previewPhoto(el){let r=new FileReader();r.onload=e=>{photoData=e.target.result;document.getElementById('photoPrev').innerHTML='<img src="'+photoData+'">'};r.readAsDataURL(el.files[0]);}
+function calcFee(){let t=[1,2,3,4,5,7].reduce((a,i)=>a+(+document.getElementById('f'+i).value||0),0);document.getElementById('totalFee').value=t;}
+function saveStudent(){let s={gr:document.getElementById('gr').value||String(students.length+1),name:(document.getElementById('sname').value||'STUDENT').toUpperCase(),father:(document.getElementById('fname').value||'').toUpperCase(),grade:document.getElementById('grade').value,section:document.getElementById('section').value,mob:document.getElementById('m1').value,total:document.getElementById('totalFee').value,photo:photoData};let ex=students.findIndex(x=>x.gr===s.gr);if(ex>=0)students[ex]=s;else students.push(s);saveAll();document.getElementById('msg').innerText='✅ '+s.name+' Save Ho Gaya!';renderList();fillChallanSelect();fillResultSelect();alert('✅ Save Ho Gaya!');}
+function clearForm(){['gr','sname','fname','m1'].forEach(id=>document.getElementById(id).value='');}
+function renderList(){let q=(document.getElementById('search').value||'').toLowerCase();let f=students.filter(s=>s.name.toLowerCase().includes(q)||s.gr.includes(q));document.getElementById('count').innerText=students.length;document.getElementById('tbody').innerHTML=f.map(s=>`<tr><td>${s.gr}</td><td style="text-align:left">${s.name}</td><td style="text-align:left">${s.father}</td><td>${s.grade}</td><td>${s.section}</td><td>${s.mob}</td><td>${s.total}</td><td><button onclick="delStu('${s.gr}')">❌</button></td></tr>`).join('')||'<tr><td colspan="8">Koi student nahi</td></tr>';}
+function delStu(gr){if(confirm('Delete?')){students=students.filter(x=>x.gr!==gr);saveAll();renderList();}}
+function clearAll(){if(confirm('Sab delete?')){students=[];saveAll();renderList();}}
+function fillChallanSelect(){let sel=document.getElementById('challanStudent');sel.innerHTML=students.map(s=>`<option value="${s.gr}">${s.gr} - ${s.name} - ${s.father}</option>`).join('');calcChallan();}
+function calcChallan(){let gr=document.getElementById('challanStudent')?.value;let s=students.find(x=>x.gr===gr)||students[0];if(!s)return;let tution=+document.getElementById('tution').value||0,arr=+document.getElementById('arrears').value||0,late=+document.getElementById('latefee').value||0,other=+document.getElementById('otherCh').value||0;let within=tution+arr+other,after=within+late;let due=document.getElementById('due').value||new Date().toISOString().slice(0,10);let month=document.getElementById('cmonth').value;let logo=SET.logo?`<img src="${SET.logo}">`:`<div style="width:56px;height:56px;border:1px solid #111;border-radius:50%;display:grid;place-items:center;font-weight:900">${SET.school.slice(0,2)}</div>`;
+let one=(copy)=>`<div class="fee-box"><div class="fee-head">${logo}<div style="flex:1"><b style="font-size:17px">${SET.school}</b><br><small>${SET.tag} • ${SET.phone}</small></div><div style="text-align:right;font-size:11px;line-height:1.5"><b>ISSUE DATE</b><br>${new Date().toLocaleDateString('en-GB')}<br><b>DUE DATE</b><br>${due}</div></div><table><tr><th>GR No</th><th>STUDENT NAME</th><th>FATHER NAME</th><th>GRADE</th><th>SECTION</th></tr><tr><td>${s.gr}</td><td>${s.name}</td><td>${s.father}</td><td>${s.grade}</td><td>${s.section}</td></tr></table><table><tr><th>REG</th><th>ADMISSION</th><th>ANNUAL</th><th>LAB</th><th>TUTION</th><th>MONTH</th><th>OTHER</th><th>ARREARS</th><th>LATE FEE</th></tr><tr><td>0</td><td>0</td><td>0</td><td>0</td><td>${tution}</td><td>${month}</td><td>${other}</td><td>${arr}</td><td>${late}</td></tr></table><table><tr><th>CHALLAN VALID UPTO</th><td>${due}</td><th>NET PAYABLE WITHIN</th><td style="font-weight:900;font-size:15px">${within}</td><th>NET PAYABLE AFTER</th><td style="font-weight:900;font-size:15px">${after}</td></tr></table><p style="font-size:10px;margin-top:6px;display:flex;justify-content:space-between"><span>${copy}</span><span>Developed By Muhammad Ahad</span></p></div>`;
+document.getElementById('challanOut').innerHTML=one('School Copy')+one('Student Copy');
+}
+function fillResultSelect(){let sel=document.getElementById('resultStudent');sel.innerHTML=students.map(s=>`<option value="${s.gr}">${s.gr} - ${s.name}</option>`).join('');fillResult();}
+function fillResult(){let subs=[['Mathematics',47,50],['English',44,50],['Urdu',44,50],['Environmental Science',39,50],['Islamic Studies',69,75],['Drawing',47,50]];document.getElementById('subBody').innerHTML=subs.map((x,i)=>`<tr><td><input value="${x[0]}" id="sn${i}"></td><td><input type="number" value="${x[1]}" id="so${i}"></td><td><input type="number" value="${x[2]}" id="st${i}"></td><td><button onclick="this.closest('tr').remove()">❌</button></td></tr>`).join('');}
+function addSub(){let i=document.querySelectorAll('#subBody tr').length;let tr=document.createElement('tr');tr.innerHTML=`<td><input value="New Subject" id="sn${i}"></td><td><input type="number" value="40" id="so${i}"></td><td><input type="number" value="50" id="st${i}"></td><td><button onclick="this.closest('tr').remove()">❌</button></td></tr>`;document.getElementById('subBody').appendChild(tr);}
+function gradeOf(p){return p>=90?'A+':p>=80?'A':p>=70?'B':p>=60?'C':p>=50?'D':'F';}
+function remarkOf(p){return p>=90?'Outstanding':p>=80?'Excellent':p>=70?'Very Good':p>=60?'Good':'Need Improvement';}
+function genResult(){let gr=document.getElementById('resultStudent').value;let s=students.find(x=>x.gr===gr)||students[0];let rows=[...document.querySelectorAll('#subBody tr')].map(tr=>{let inp=tr.querySelectorAll('input');return{name:inp[0].value,ob:+inp[1].value,tot:+inp[2].value};});let tot=rows.reduce((a,r)=>a+r.tot,0),ob=rows.reduce((a,r)=>a+r.ob,0),perc=Math.round(ob/tot*100);let colors=['#2563EB','#EF4444','#FACC15','#22C55E','#06B6D4','#D946EF'];let logo=SET.logo?`<img src="${SET.logo}" style="width:70px;height:70px;object-fit:contain;border-radius:50%;border:2px solid #111">`:`<div style="width:70px;height:70px;border:2px solid #111;border-radius:50%;display:grid;place-items:center;font-weight:900">${SET.school.slice(0,2)}</div>`;
+document.getElementById('resultOut').innerHTML=`<div class="card"><div class="school-head">${logo}<div><h2>${SET.school}</h2><p>First Unit Assessment<br>Session : ${SET.session}</p></div></div><p style="font-size:13px;line-height:1.9;margin-top:10px"><b>GR No :</b> ${s.gr}<br><b>Student Name :</b> ${s.name}<br><b>Father Name :</b> ${s.father}<br><b>Class :</b> ${s.grade}</p><table><tr><th>Subjects</th><th>Obtained</th><th>Total</th><th>Perc %</th><th>Grade</th><th>Remark</th></tr>${rows.map(r=>{let p=Math.round(r.ob/r.tot*100);return `<tr><td style="text-align:left">${r.name}</td><td>${r.ob}</td><td>${r.tot}</td><td>${p}%</td><td>${gradeOf(p)}</td><td>${remarkOf(p)}</td></tr>`}).join('')}</table><table><tr><th>${tot}<br>Total Marks</th><th>${ob}<br>Obtained</th><th>${perc}%<br>Per. %</th><th>${gradeOf(perc)}<br>Grade</th><th>-<br>Rank</th></tr></table><h3 style="text-align:center;color:#C00;margin-top:14px">Graphical Presentation</h3><div style="display:flex;align-items:flex-end;gap:8px;height:120px;border-bottom:2px solid #111;padding:0 8px;margin-top:8px">${rows.map((r,i)=>`<div style="flex:1;text-align:center;min-width:0"><div style="height:${r.ob/r.tot*100}px;background:${colors[i%colors.length]};border-radius:6px 6px 0 0"></div><small style="font-size:9px;word-break:break-word">${r.name.slice(0,10)}</small></div>`).join('')}</div><p style="font-size:12px;margin-top:14px"><b>Remarks :</b> You have shown a notable improvement this time. However, by putting in a little more efforts you can get even better result.</p><div style="display:flex;justify-content:space-between;margin-top:22px"><span></span><b>Campus Head</b></div><p style="font-size:10px;color:#888;text-align:center;margin-top:8px">Developed By Muhammad Ahad</p></div>`;}
+document.getElementById('setSchool').value=SET.school;document.getElementById('setTag').value=SET.tag;document.getElementById('setPhone').value=SET.phone;document.getElementById('setSession').value=SET.session;
+renderList();fillChallanSelect();fillResultSelect();applySetting();genResult();
+</script></body></html>
