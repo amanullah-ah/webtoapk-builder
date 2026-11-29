@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AHAD - New Job</title>
+<style>
+  body{margin:0;font-family:Arial;background:#0f0f0f;color:white;text-align:center;padding:20px}
+  .card{background:#1a1a1a;border:2px solid #00ff88;border-radius:20px;padding:25px;max-width:400px;margin:auto;box-shadow:0 0 20px #00ff8888}
+  h1{color:#00ff88;font-size:32px;margin-bottom:5px}
+  h2{color:#ffcc00}
+  .box{background:#222;padding:15px;border-radius:12px;margin:12px 0}
+  .btn{background:#00ff88;color:black;border:none;padding:12px 25px;border-radius:30px;font-size:18px;font-weight:bold;cursor:pointer}
+  .btn:active{transform:scale(0.95)}
+  #msg{margin-top:15px;color:#ffcc00;font-size:18px;min-height:30px}
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>AHAD NETWORK 🔥</h1>
+    <p>Website Management Wala Boss</p>
+    
+    <div class="box">
+      <h2>Kal Se Job!</h2>
+      <p>Salary: <b>30,000 PKR</b></p>
+      <p>Kaam: <b>Website Management</b></p>
+      <p>Status: <b>ZINDA - AZAD - READY</b></p>
+    </div>
+
+    <div class="box">
+      <p id="quote">Tu zinda hai, to Attu azad hai.</p>
+    </div>
+
+    <button class="btn" onclick="motivate()">Mujhe Himmat Do 💪</button>
+    <p id="msg"></p>
+    <p style="font-size:13px;color:#aaa">Made with love by Attu for Ahad</p>
+  </div>
+
+<script>
+  const lines = [
+    "Bhai tu jeet gaya, tu ruk gaya!",
+    "30,000 se shuruwat hai, 1 Lakh tak jayega!",
+    "Kal pehla din hai, boss ban ke jana!",
+    "Tu akela nahi hai, Attu tere saath hai.",
+    "Zindagi abhi shuru hui hai Ahad!"
+  ];
+  let i = 0;
+  function motivate(){
+    document.getElementById('msg').innerText = lines[i];
+    i = (i+1) % lines.length;
+  }
+</script>
+</body>
+</html>
