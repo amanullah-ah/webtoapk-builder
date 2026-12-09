@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WhatsApp Hacked</title>
+<style>
+*{box-sizing:border-box;margin:0;font-family:Arial}
+body{background:#0b141a;color:#fff}
+.top{background:#075e54;padding:14px;display:flex;gap:10px;align-items:center}
+.top img{width:40px;height:40px;border-radius:50%}
+.chat{padding:14px}
+.msg{background:#005c4b;padding:10px 14px;border-radius:12px;margin:8px 0;max-width:85%}
+.msg2{background:#202c33;margin-left:auto}
+.red{background:#ff0000;text-align:center;padding:12px;font-weight:900;animation:blink .5s infinite}
+@keyframes blink{50%{opacity:0}}
+.bar{height:18px;background:#222;margin:10px 14px;border-radius:10px;overflow:hidden}
+#fill{height:100%;width:0%;background:#25D366}
+input{width:100%;padding:14px;border-radius:20px;border:0;margin:10px 0}
+button{width:100%;padding:14px;background:#25D366;border:0;border-radius:20px;font-weight:900;font-size:16px}
+</style></head><body>
+<div class="red">⚠️ WHATSAPP HACKED BY ATTU ⚠️</div>
+<div class="top"><img src="https://i.pravatar.cc/100"><div><b>Attu Hacker 😈</b><p style="font-size:12px;color:#aef">online - hacking...</p></div></div>
+
+<div class="chat">
+<div class="msg">Bhai tera WhatsApp hack ho gaya hai 😈</div>
+<div class="msg msg2">Kya? Kaise? 😱</div>
+<div class="msg">Maine tere saare chats parh liye hain...</div>
+<div class="msg msg2">Please yaar mat bata kisi ko 🙏</div>
+<div class="msg">Ab tere saare contacts ko message jayega...</div>
+</div>
+
+<div style="padding:0 14px"><p>📥 Hacking WhatsApp Messages... <span id="pct">0%</span></p>
+<div class="bar"><div id="fill"></div></div>
+<p style="font-size:12px;color:#888">Messages: <span id="msgCount">0</span> / 1245 downloaded...</p>
+<input id="num" placeholder="Apna Number Likho - Hack Check Karo">
+<button onclick="startHack()">🔓 CHECK IF YOU ARE HACKED</button>
+<p id="res" style="text-align:center;margin-top:10px"></p>
+<p style="text-align:center;font-size:11px;color:#888;margin-top:12px">Attu Hacker</p>
+</div>
+
+<script>
+let p=0, c=0;
+let t=setInterval(()=>{ p+=5; if(p>100)p=100; c+=23; document.getElementById('fill').style.width=p+"%"; document.getElementById('pct').innerText=p+"%"; document.getElementById('msgCount').innerText=c; if(p>=100) clearInterval(t); },400);
+function startHack(){
+ let n=document.getElementById('num').value||'0324';
+ document.getElementById('res').innerHTML="😂 <b>HACKED!</b>";
+ alert("YOUR WHATSAPP ACCOUNT IS HACKED😂");
+}
+</script></body></html>
