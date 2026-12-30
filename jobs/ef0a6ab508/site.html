@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sheru Bhai World — Login 💸</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --gold:#ffd700; --gold2:#ff8c00;
+    --bg1:#08081a; --bg2:#161638;
+    --card:rgba(255,255,255,0.06);
+    --border:rgba(255,215,0,0.25);
+    --text:#fff; --muted:#9aa0b5;
+    --green:#00ff96; --red:#ff5c5c;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(135deg,var(--bg1),var(--bg2));
+    color:var(--text); min-height:100vh; overflow-x:hidden;
+  }
+  .bg{position:fixed;inset:0;z-index:-1;overflow:hidden}
+  .bg span{
+    position:absolute;width:5px;height:5px;background:var(--gold);
+    border-radius:50%;opacity:.35;animation:float 14s linear infinite;
+  }
+  @keyframes float{
+    0%{transform:translateY(100vh) scale(0);opacity:0}
+    10%{opacity:.5} 90%{opacity:.5}
+    100%{transform:translateY(-10vh) scale(1);opacity:0}
+  }
+
+  /* ============= LOGIN SCREEN ============= */
+  #loginScreen{
+    position:fixed;inset:0;z-index:1000;
+    display:flex;align-items:center;justify-content:center;
+    padding:20px;
+    background:radial-gradient(circle at 50% 30%,rgba(255,215,0,0.12),transparent 60%),
+               linear-gradient(135deg,var(--bg1),var(--bg2));
+    transition:opacity .5s, visibility .5s;
+  }
+  #loginScreen.hidden{opacity:0;visibility:hidden;pointer-events:none}
+
+  .login-box{
+    background:rgba(10,10,26,0.85);
+    backdrop-filter:blur(20px);
+    border:2px solid var(--gold);
+    border-radius:26px;
+    padding:34px 28px;
+    max-width:420px;width:100%;
+    box-shadow:0 0 60px rgba(255,215,0,0.3);
+    animation:boxIn .6s cubic-bezier(.4,0,.2,1);
+  }
+  @keyframes boxIn{from{transform:translateY(40px) scale(0.9);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
+
+  .login-avatar{
+    width:90px;height:90px;margin:0 auto 14px;
+    border-radius:50%;
+    background:radial-gradient(circle at 30% 30%,#ffd700,#ff8c00,#8a3e00);
+    display:grid;place-items:center;font-size:2.8rem;
+    box-shadow:0 0 34px rgba(255,215,0,0.6),inset 0 0 18px rgba(0,0,0,0.3);
+    border:4px solid rgba(255,255,255,0.3);
+    animation:bounce 3s ease-in-out infinite;
+  }
+  @keyframes bounce{
+    0%,100%{transform:translateY(0) rotate(-3deg)}
+    50%{transform:translateY(-10px) rotate(3deg)}
+  }
+  .login-box h1{
+    text-align:center;
+    font-family:'Orbitron',sans-serif;
+    font-size:1.4rem;
+    background:linear-gradient(90deg,var(--gold),var(--gold2));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    margin-bottom:6px;
+  }
+  .login-box .sub{
+    text-align:center;color:var(--muted);font-size:.82rem;margin-bottom:20px;
+  }
+
+  .tab-switch{
+    display:flex;
+    background:rgba(0,0,0,0.4);
+    border-radius:14px;
+    padding:4px;
+    margin-bottom:20px;
+  }
+  .tab-switch button{
+    flex:1;
+    background:transparent;
+    border:none;
+    padding:10px;
+    border-radius:10px;
+    color:var(--muted);
+    font-family:inherit;
+    font-weight:700;
+    font-size:.88rem;
+    cursor:pointer;
+    transition:all .25s;
+  }
+  .tab-switch button.active{
+    background:linear-gradient(90deg,var(--gold),var(--gold2));
+    color:#1a1a2e;
+    box-shadow:0 4px 14px rgba(255,140,0,0.4);
+  }
+
+  .form-group{margin-bottom:14px}
+  .form-group label{
+    display:block;font-size:.74rem;color:var(--muted);
+    margin-bottom:6px;text-transform:uppercase;letter-spacing:1px;
+  }
+  .form-group input{
+    width:100%;
+    background:rgba(0,0,0,0.4);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:13px 16px;
+    color:var(--text);
+    font-family:inherit;font-size:.95rem;
+    outline:none;
+    transition:border-color .2s,box-shadow .2s;
+  }
+  .form-group input:focus{
+    border-color:var(--gold);
+    box-shadow:0 0 18px rgba(255,215,0,0.3);
+  }
+  .form-group input::placeholder{color:var(--muted)}
+
+  .login-btn{
+    width:100%;
+    background:linear-gradient(90deg,var(--gold),var(--gold2));
+    border:none;
+    padding:15px;
+    border-radius:14px;
+    font-family:inherit;
+    font-weight:900;
+    font-size:1rem;
+    color:#1a1a2e;
+    cursor:pointer;
+    box-shadow:0 8px 26px rgba(255,140,0,0.45);
+    transition:transform .15s;
+    margin-top:8px;
+    letter-spacing:.5px;
+  }
+  .login-btn:hover{transform:translateY(-2px)}
+  .login-btn:active{transform:scale(0.97)}
+
+  .login-msg{
+    text-align:center;
+    margin-top:14px;
+    font-size:.82rem;
+    min-height:20px;
+    font-weight:600;
+  }
+  .login-msg.error{color:var(--red)}
+  .login-msg.success{color:var(--green)}
+
+  .guest-btn{
+    display:block;
+    margin:16px auto 0;
+    background:transparent;
+    border:1px dashed var(--border);
+    color:var(--muted);
+    padding:9px 20px;
+    border-radius:12px;
+    cursor:pointer;
+    font-family:inherit;
+    font-size:.82rem;
+    transition:all .2s;
+  }
+  .guest-btn:hover{border-color:var(--gold);color:var(--gold)}
+
+  /* ============= NAV ============= */
+  nav{
+    position:sticky;top:0;z-index:100;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 26px;
+    background:rgba(8,8,26,0.75);
+    backdrop-filter:blur(18px);
+    border-bottom:1px solid var(--border);
+  }
+  .logo{
+    display:flex;align-items:center;gap:8px;
+    font-family:'Orbitron',sans-serif;
+    font-weight:900;font-size:1.15rem;
+    background:linear-gradient(90deg,var(--gold),var(--gold2));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .logo .crown{font-size:1.5rem;-webkit-text-fill-color:initial}
+  .nav-right{display:flex;align-items:center;gap:10px}
+  .pill{
+    display:flex;align-items:center;gap:6px;
+    background:linear-gradient(135deg,rgba(255,215,0,0.2),rgba(255,140,0,0.2));
+    border:1px solid var(--gold);
+    padding:7px 14px;border-radius:30px;
+    font-weight:700;font-size:.85rem;
+    box-shadow:0 0 18px rgba(255,215,0,0.25);
+    animation:glow 2s infinite;
+  }
+  @keyframes glow{
+    0%,100%{box-shadow:0 0 14px rgba(255,215,0,0.25)}
+    50%{box-shadow:0 0 26px rgba(255,215,0,0.55)}
+  }
+  .pill .amt{color:var(--gold);font-family:'Orbitron',sans-serif}
+
+  .user-box{
+    display:flex;align-items:center;gap:8px;
+    background:rgba(255,255,255,0.06);
+    border:1px solid var(--border);
+    padding:5px 12px 5px 5px;
+    border-radius:30px;
+    cursor:pointer;
+    transition:background .2s;
+  }
+  .user-box:hover{background:rgba(255,215,0,0.12)}
+  .user-avatar{
+    width:30px;height:30px;border-radius:50%;
+    background:radial-gradient(circle at 30% 30%,#ffd700,#ff8c00);
+    display:grid;place-items:center;font-size:.9rem;font-weight:900;
+    color:#1a1a2e;
+  }
+  .user-name{font-size:.82rem;font-weight:600;max-width:100px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .logout-btn{
+    background:rgba(255,60,60,0.15);
+    border:1px solid rgba(255,60,60,0.4);
+    color:#ff6b6b;
+    width:36px;height:36px;border-radius:50%;
+    display:grid;place-items:center;
+    cursor:pointer;
+    font-size:1rem;
+    transition:all .2s;
+  }
+  .logout-btn:hover{background:rgba(255,60,60,0.3);transform:scale(1.1)}
+
+  /* ============= MAIN ============= */
+  .main{max-width:820px;margin:28px auto;padding:0 20px}
+
+  .hero-card{
+    background:linear-gradient(135deg,rgba(255,215,0,0.12),rgba(255,140,0,0.08));
+    border:2px solid var(--gold);
+    border-radius:26px;
+    padding:30px 26px;
+    text-align:center;
+    box-shadow:0 0 50px rgba(255,215,0,0.25);
+    position:relative;overflow:hidden;
+    animation:cardFloat 4s ease-in-out infinite;
+  }
+  @keyframes cardFloat{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-6px)}
+  }
+  .hero-card::before{
+    content:'';position:absolute;inset:0;
+    background:radial-gradient(circle at 30% 20%,rgba(255,215,0,0.25),transparent 60%);
+    pointer-events:none;
+  }
+  .avatar{
+    width:110px;height:110px;margin:0 auto 14px;
+    border-radius:50%;
+    background:radial-gradient(circle at 30% 30%,#ffd700,#ff8c00,#8a3e00);
+    display:grid;place-items:center;font-size:3.4rem;
+    box-shadow:0 0 40px rgba(255,215,0,0.6),inset 0 0 20px rgba(0,0,0,0.3);
+    border:4px solid rgba(255,255,255,0.3);
+    animation:bounce 3s ease-in-out infinite;
+  }
+  .hero-card h1{
+    font-family:'Orbitron',sans-serif;
+    font-size:clamp(1.4rem,4vw,2.1rem);
+    background:linear-gradient(90deg,var(--gold),var(--gold2),var(--gold));
+    background-size:200% auto;
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:shift 4s linear infinite;
+  }
+  @keyframes shift{to{background-position:200% center}}
+  .hero-card p{color:var(--muted);margin-top:8px;font-size:.92rem}
+  .welcome{
+    display:inline-block;margin-top:10px;
+    background:rgba(0,255,150,0.12);
+    border:1px solid rgba(0,255,150,0.4);
+    color:var(--green);
+    padding:5px 14px;
+    border-radius:20px;
+    font-size:.78rem;font-weight:600;
+  }
+
+  .balance-box{
+    margin-top:24px;
+    background:rgba(0,0,0,0.35);
+    border:2px dashed var(--gold);
+    border-radius:20px;
+    padding:22px 16px;
+  }
+  .balance-label{
+    font-size:.72rem;letter-spacing:3px;
+    color:var(--muted);text-transform:uppercase;margin-bottom:6px;
+  }
+  #bigBalance{
+    font-family:'Orbitron',sans-serif;
+    font-size:clamp(1.6rem,5vw,2.6rem);
+    font-weight:900;
+    color:var(--gold);
+    text-shadow:0 0 18px rgba(255,215,0,0.7);
+    word-break:break-all;
+    transition:transform .15s;
+  }
+  #bigBalance.tick{transform:scale(1.04)}
+  .per-sec{
+    margin-top:8px;
+    font-size:.82rem;color:var(--green);font-weight:600;
+  }
+  .per-sec .dot{
+    display:inline-block;width:8px;height:8px;border-radius:50%;
+    background:var(--green);margin-right:6px;
+    animation:pulse 1s infinite;
+  }
+  @keyframes pulse{
+    0%,100%{opacity:1;transform:scale(1)}
+    50%{opacity:.4;transform:scale(1.4)}
+  }
+
+  .stats{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+    gap:12px;margin-top:18px;
+  }
+  .stat{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:14px 10px;text-align:center;
+  }
+  .stat .num{
+    font-family:'Orbitron',sans-serif;
+    font-size:1.15rem;font-weight:900;color:var(--gold);
+    word-break:break-all;
+  }
+  .stat .lbl{
+    font-size:.68rem;color:var(--muted);
+    text-transform:uppercase;letter-spacing:1px;margin-top:4px;
+  }
+
+  .withdraw-card{
+    margin-top:26px;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:22px;
+    padding:26px 22px;
+    backdrop-filter:blur(10px);
+  }
+  .withdraw-card h2{
+    display:flex;align-items:center;gap:10px;
+    font-size:1.25rem;margin-bottom:6px;
+  }
+  .withdraw-card .sub{
+    color:var(--muted);font-size:.85rem;margin-bottom:20px;
+  }
+  .method-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+    gap:12px;margin-bottom:20px;
+  }
+  .method{
+    background:rgba(255,255,255,0.04);
+    border:2px solid rgba(255,255,255,0.1);
+    border-radius:14px;
+    padding:16px 10px;
+    text-align:center;
+    cursor:pointer;
+    transition:all .2s;
+    position:relative;
+  }
+  .method:hover{
+    border-color:var(--gold);
+    transform:translateY(-3px);
+    background:rgba(255,215,0,0.08);
+  }
+  .method.selected{
+    border-color:var(--gold);
+    background:rgba(255,215,0,0.15);
+    box-shadow:0 0 22px rgba(255,215,0,0.35);
+  }
+  .method .logo{font-size:1.8rem;display:block;margin-bottom:6px}
+  .method .name{font-size:.85rem;font-weight:600}
+  .method .tag{font-size:.65rem;color:var(--muted);margin-top:2px}
+  .method.selected::after{
+    content:'✓';position:absolute;top:6px;right:8px;
+    color:var(--gold);font-weight:900;font-size:1rem;
+  }
+
+  .form-group{margin-bottom:14px}
+  .form-group label{
+    display:block;font-size:.78rem;color:var(--muted);
+    margin-bottom:6px;text-transform:uppercase;letter-spacing:1px;
+  }
+  .form-group input{
+    width:100%;
+    background:rgba(0,0,0,0.35);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:12px 16px;
+    color:var(--text);
+    font-family:inherit;font-size:.95rem;
+    outline:none;
+    transition:border-color .2s,box-shadow .2s;
+  }
+  .form-group input:focus{
+    border-color:var(--gold);
+    box-shadow:0 0 18px rgba(255,215,0,0.3);
+  }
+  .form-group input::placeholder{color:var(--muted)}
+
+  .quick-amounts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .quick{
+    background:rgba(255,215,0,0.1);
+    border:1px solid var(--border);
+    color:var(--gold);
+    padding:6px 12px;border-radius:20px;
+    font-size:.78rem;font-weight:600;
+    cursor:pointer;transition:all .2s;
+    font-family:inherit;
+  }
+  .quick:hover{background:rgba(255,215,0,0.25)}
+
+  .withdraw-btn{
+    width:100%;
+    background:linear-gradient(90deg,var(--gold),var(--gold2));
+    border:none;padding:16px;border-radius:14px;
+    font-family:inherit;font-weight:900;font-size:1rem;
+    color:#1a1a2e;cursor:pointer;
+    box-shadow:0 8px 26px rgba(255,140,0,0.45);
+    transition:transform .15s;
+    letter-spacing:.5px;
+  }
+  .withdraw-btn:hover{transform:translateY(-2px)}
+  .withdraw-btn:active{transform:scale(0.97)}
+
+  .history{
+    margin-top:26px;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:22px;
+    padding:24px 22px;
+  }
+  .history h2{
+    display:flex;align-items:center;gap:10px;
+    font-size:1.15rem;margin-bottom:14px;
+  }
+  .hist-list{display:flex;flex-direction:column;gap:10px;max-height:360px;overflow-y:auto}
+  .hist-item{
+    display:flex;align-items:center;gap:12px;
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:12px;padding:12px;
+    animation:pop .35s ease;
+  }
+  @keyframes pop{from{transform:scale(0.9);opacity:0}to{transform:scale(1);opacity:1}}
+  .hist-item .ico{font-size:1.5rem}
+  .hist-item .info{flex:1}
+  .hist-item .info strong{display:block;font-size:.9rem}
+  .hist-item .info small{color:var(--muted);font-size:.72rem}
+  .hist-item .amt{
+    font-family:'Orbitron',sans-serif;
+    font-weight:700;font-size:.9rem;color:var(--green);
+  }
+  .hist-empty{
+    text-align:center;color:var(--muted);padding:30px 10px;font-size:.88rem;
+  }
+  .hist-empty .big{font-size:2.5rem;display:block;margin-bottom:8px}
+
+  .toast-wrap{
+    position:fixed;bottom:26px;left:50%;
+    transform:translateX(-50%);
+    z-index:999;
+    display:flex;flex-direction:column;gap:10px;align-items:center;
+  }
+  .toast{
+    background:linear-gradient(90deg,var(--gold),var(--gold2));
+    color:#1a1a2e;
+    padding:13px 26px;border-radius:30px;
+    font-weight:700;
+    box-shadow:0 10px 30px rgba(255,140,0,0.45);
+    animation:toastIn .4s ease,toastOut .4s ease 2.6s forwards;
+    max-width:90vw;text-align:center;
+  }
+  @keyframes toastIn{from{transform:translateY(80px) scale(0.7);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
+  @keyframes toastOut{to{transform:translateY(80px) scale(0.7);opacity:0}}
+
+  .modal-overlay{
+    position:fixed;inset:0;
+    background:rgba(0,0,0,0.75);
+    backdrop-filter:blur(6px);
+    display:none;align-items:center;justify-content:center;
+    z-index:500;padding:20px;
+  }
+  .modal-overlay.show{display:flex;animation:fadeIn .3s}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  .modal{
+    background:linear-gradient(135deg,#1a1a3e,#08081a);
+    border:2px solid var(--gold);
+    border-radius:24px;
+    padding:32px 26px;
+    max-width:420px;width:100%;
+    text-align:center;
+    box-shadow:0 0 60px rgba(255,215,0,0.4);
+    animation:modalIn .4s cubic-bezier(.4,0,.2,1);
+  }
+  @keyframes modalIn{from{transform:scale(0.7);opacity:0}to{transform:scale(1);opacity:1}}
+  .modal .check{
+    width:80px;height:80px;margin:0 auto 16px;
+    border-radius:50%;
+    background:linear-gradient(135deg,var(--green),#00b36b);
+    display:grid;place-items:center;font-size:2.5rem;
+    box-shadow:0 0 30px rgba(0,255,150,0.6);
+    animation:bounce 1.2s ease-in-out infinite;
+  }
+  .modal h3{
+    font-family:'Orbitron',sans-serif;
+    color:var(--gold);font-size:1.25rem;margin-bottom:10px;
+  }
+  .modal p{color:var(--muted);font-size:.9rem;line-height:1.6;margin-bottom:6px}
+  .modal .big-amt{
+    font-family:'Orbitron',sans-serif;
+    font-size:1.5rem;font-weight:900;color:var(--green);
+    margin:14px 0;word-break:break-all;
+  }
+  .modal .txid{
+    font-size:.72rem;color:var(--muted);
+    background:rgba(0,0,0,0.4);
+    padding:8px 12px;border-radius:8px;
+    font-family:monospace;word-break:break-all;
+    margin:10px 0 18px;
+  }
+  .modal button{
+    background:linear-gradient(90deg,var(--gold),var(--gold2));
+    border:none;padding:12px 28px;
+    border-radius:12px;font-family:inherit;
+    font-weight:800;color:#1a1a2e;cursor:pointer;
+    font-size:.95rem;
+  }
+
+  .confetti{position:fixed;width:10px;height:10px;z-index:998;pointer-events:none}
+
+  footer{
+    text-align:center;padding:30px 20px 40px;
+    color:var(--muted);font-size:.82rem;
+    border-top:1px solid var(--border);
+    margin-top:30px;
+  }
+  footer .heart{color:#ff3b6b}
+
+  @media(max-width:600px){
+    nav{padding:12px 14px;flex-wrap:wrap;gap:8px}
+    .logo{font-size:.9rem}
+    .pill{padding:6px 10px;font-size:.75rem}
+    .user-name{display:none}
+    .hero-card{padding:22px 16px}
+    .avatar{width:90px;height:90px;font-size:2.8rem}
+    .withdraw-card,.history{padding:20px 16px}
+    .login-box{padding:28px 20px}
+  }
+</style>
+</head>
+<body>
+
+<div class="bg" id="bgParticles"></div>
+
+<!-- ============= LOGIN SCREEN ============= -->
+<div id="loginScreen">
+  <div class="login-box">
+    <div class="login-avatar">🦁</div>
+    <h1>Sheru Bhai World</h1>
+    <p class="sub">Login karo aur unlimited money paao 💸</p>
+
+    <div class="tab-switch">
+      <button id="tabLogin" class="active">🔐 Login</button>
+      <button id="tabSignup">✨ Sign Up</button>
+    </div>
+
+    <!-- LOGIN FORM -->
+    <div id="loginForm">
+      <div class="form-group">
+        <label>Username</label>
+        <input type="text" id="loginUser" placeholder="e.g. sheru123" autocomplete="username">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="loginPass" placeholder="••••••••" autocomplete="current-password">
+      </div>
+      <button class="login-btn" id="loginBtn">🚀 Login Karein</button>
+      <div class="login-msg" id="loginMsg"></div>
+      <button class="guest-btn" id="guestBtn">👤 Guest ke tor pe continue karo</button>
+    </div>
+
+    <!-- SIGNUP FORM -->
+    <div id="signupForm" style="display:none">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="signupName" placeholder="e.g. Sheru Bhai">
+      </div>
+      <div class="form-group">
+        <label>Username</label>
+        <input type="text" id="signupUser" placeholder="e.g. sheru123" autocomplete="username">
+      </div>
+      <div class="form-group">
+        <label>Password (min 4 characters)</label>
+        <input type="password" id="signupPass" placeholder="••••••••" autocomplete="new-password">
+      </div>
+      <div class="form-group">
+        <label>Confirm Password</label>
+        <input type="password" id="signupPass2" placeholder="••••••••" autocomplete="new-password">
+      </div>
+      <button class="login-btn" id="signupBtn">✨ Account Banao</button>
+      <div class="login-msg" id="signupMsg"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============= APP ============= -->
+<nav>
+  <div class="logo"><span class="crown">👑</span> SHERU BHAI WORLD</div>
+  <div class="nav-right">
+    <div class="pill">💰 <span class="amt" id="navBalance">$0</span></div>
+    <div class="user-box" id="userBox" title="Account">
+      <div class="user-avatar" id="userAvatar">S</div>
+      <div class="user-name" id="userName">User</div>
+    </div>
+    <button class="logout-btn" id="logoutBtn" title="Logout">🚪</button>
+  </div>
+</nav>
+
+<main class="main">
+  <section class="hero-card">
+    <div class="avatar">🦁</div>
+    <h1>Sheru Bhai Money Machine</h1>
+    <p>Har second $1000 Billion increase ho raha hai — unlimited money! 🚀</p>
+    <div class="welcome" id="welcomeMsg">👋 Welcome!</div>
+
+    <div class="balance-box">
+      <div class="balance-label">Total Balance</div>
+      <div id="bigBalance">$0</div>
+      <div class="per-sec"><span class="dot"></span>+$1,000,000,000,000 / second (1 Trillion)</div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="num" id="statEarned">$0</div><div class="lbl">Total Earned</div></div>
+      <div class="stat"><div class="num" id="statWithdrawn">$0</div><div class="lbl">Withdrawn</div></div>
+      <div class="stat"><div class="num" id="statTime">0s</div><div class="lbl">Running Time</div></div>
+    </div>
+  </section>
+
+  <section class="withdraw-card">
+    <h2>💳 Withdraw Money</h2>
+    <p class="sub">Apna method choose karo aur unlimited paisa nikaalo (demo only)</p>
+
+    <div class="method-grid" id="methodGrid"></div>
+
+    <div class="form-group">
+      <label>Account / Wallet / Phone Number</label>
+      <input type="text" id="accountInput" placeholder="e.g. 03XX-XXXXXXX ya wallet address">
+    </div>
+
+    <div class="form-group">
+      <label>Withdraw Amount (USD)</label>
+      <div class="quick-amounts">
+        <button class="quick" data-amt="1000000">$1M</button>
+        <button class="quick" data-amt="1000000000">$1B</button>
+        <button class="quick" data-amt="1000000000000">$1T</button>
+        <button class="quick" data-amt="1000000000000000">$1Q</button>
+        <button class="quick" data-amt="MAX">MAX</button>
+      </div>
+      <input type="number" id="amountInput" placeholder="Amount likho ya MAX click karo" min="1">
+    </div>
+
+    <button class="withdraw-btn" id="withdrawBtn">💸 Withdraw Now</button>
+  </section>
+
+  <section class="history">
+    <h2>📜 Withdrawal History</h2>
+    <div class="hist-list" id="histList"></div>
+  </section>
+</main>
+
+<div class="toast-wrap" id="toastWrap"></div>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="check">✓</div>
+    <h3>Withdrawal Successful!</h3>
+    <p>Paisa raste mein hai (demo). Real transaction nahi hai.</p>
+    <div class="big-amt" id="modalAmt">$0</div>
+    <div class="txid" id="modalTx">TX: ...</div>
+    <button onclick="closeModal()">Awesome 👍</button>
+  </div>
+</div>
+
+<footer>
+  Made with <span class="heart">❤️</span> for Muhammad Ahad— <b>It's just for fun</b> 💸
+</footer>
+
+<script>
+/* ========== CONFIG ========== */
+const PER_SECOND = 1_000_000_000_000;
+const USERS_KEY = 'sheruUsers';
+const CURRENT_KEY = 'sheruCurrentUser';
+
+/* ========== HELPERS ========== */
+const $ = id => document.getElementById(id);
+
+function fmtBig(n){
+  if(n >= 1e18) return '$' + (n/1e18).toFixed(2) + 'Qi';
+  if(n >= 1e15) return '$' + (n/1e15).toFixed(2) + 'Q';
+  if(n >= 1e12) return '$' + (n/1e12).toFixed(2) + 'T';
+  if(n >= 1e9)  return '$' + (n/1e9).toFixed(2) + 'B';
+  if(n >= 1e6)  return '$' + (n/1e6).toFixed(2) + 'M';
+  if(n >= 1e3)  return '$' + (n/1e3).toFixed(2) + 'K';
+  return '$' + n.toFixed(2);
+}
+function fmtFull(n){ return '$' + Math.floor(n).toLocaleString('en-US'); }
+function fmtTime(ms){
+  const s = Math.floor(ms/1000);
+  const d = Math.floor(s/86400);
+  const h = Math.floor((s%86400)/3600);
+  const m = Math.floor((s%3600)/60);
+  const sec = s%60;
+  if(d>0) return `${d}d ${h}h ${m}m`;
+  if(h>0) return `${h}h ${m}m ${sec}s`;
+  if(m>0) return `${m}m ${sec}s`;
+  return `${sec}s`;
+}
+
+/* ========== AUDIO ========== */
+let audioCtx;
+function initAudio(){ if(!audioCtx) audioCtx = new (window.AudioContext||window.webkitAudioContext)(); }
+function tone(freq,dur=0.1,type='sine',vol=0.12){
+  try{
+    initAudio();
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    o.type=type; o.frequency.value=freq;
+    g.gain.setValueAtTime(vol,audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+dur);
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(); o.stop(audioCtx.currentTime+dur);
+  }catch(e){}
+}
+function playTick(){ tone(1200,0.04,'sine',0.04); }
+function playSuccess(){ tone(880,0.1); setTimeout(()=>tone(1320,0.15),80); }
+function playError(){ tone(220,0.15,'sawtooth',0.1); }
+function playLogin(){ tone(660,0.1); setTimeout(()=>tone(880,0.12),70); setTimeout(()=>tone(1100,0.15),140); }
+
+/* ========== TOAST ========== */
+function showToast(msg){
+  const wrap = $('toastWrap');
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.textContent = msg;
+  wrap.appendChild(t);
+  setTimeout(()=>t.remove(), 3000);
+}
+
+/* ========== CONFETTI ========== */
+function launchConfetti(){
+  const colors = ['#ffd700','#ff8c00','#00ff96','#ff3b6b','#4da6ff','#b366ff'];
+  for(let i=0;i<60;i++){
+    const c = document.createElement('div');
+    c.className='confetti';
+    c.style.background = colors[Math.floor(Math.random()*colors.length)];
+    c.style.left = Math.random()*100 + 'vw';
+    c.style.top = '-20px';
+    c.style.borderRadius = Math.random()>0.5?'50%':'2px';
+    c.style.transform = `rotate(${Math.random()*360}deg)`;
+    document.body.appendChild(c);
+    const dur = 1800 + Math.random()*1500;
+    const drift = (Math.random()-0.5)*300;
+    c.animate([
+      {transform:`translate(0,0) rotate(0deg)`,opacity:1},
+      {transform:`translate(${drift}px,${window.innerHeight+40}px) rotate(${720+Math.random()*360}deg)`,opacity:0.3}
+    ],{duration:dur,easing:'cubic-bezier(.3,.6,.5,1)'});
+    setTimeout(()=>c.remove(),dur);
+  }
+}
+
+/* ========== PARTICLES ========== */
+(function(){
+  const wrap = $('bgParticles');
+  for(let i=0;i<30;i++){
+    const s = document.createElement('span');
+    s.style.left = Math.random()*100 + 'vw';
+    s.style.animationDelay = Math.random()*14 + 's';
+    s.style.animationDuration = (10 + Math.random()*14) + 's';
+    s.style.width = s.style.height = (3 + Math.random()*5) + 'px';
+    wrap.appendChild(s);
+  }
+})();
+
+/* ========== AUTH SYSTEM ========== */
+function getUsers(){
+  return JSON.parse(localStorage.getItem(USERS_KEY) || '{}');
+}
+function saveUsers(users){
+  localStorage.setItem(USERS_KEY, JSON.stringify(users));
+}
+function hashPass(p){
+  // Simple hash (demo only - real app mein bcrypt use karo)
+  let h = 0;
+  for(let i=0;i<p.length;i++){
+    h = ((h<<5) - h) + p.charCodeAt(i);
+    h = h & h;
+  }
+  return 'h' + Math.abs(h).toString(36);
+}
+function createUserState(){
+  return {
+    balance: 0,
+    totalEarned: 0,
+    withdrawn: 0,
+    startTime: Date.now(),
+    history: [],
+    selectedMethod: null,
+    isGuest: false
+  };
+}
+
+function signup(){
+  const name = $('signupName').value.trim();
+  const user = $('signupUser').value.trim();
+  const pass = $('signupPass').value;
+  const pass2 = $('signupPass2').value;
+  const msg = $('signupMsg');
+
+  msg.className = 'login-msg error';
+  if(!name){ msg.textContent = '❌ Full name likho'; return; }
+  if(!user || user.length < 3){ msg.textContent = '❌ Username min 3 characters'; return; }
+  if(!/^[a-zA-Z0-9_]+$/.test(user)){ msg.textContent = '❌ Sirf letters, numbers, _ allowed'; return; }
+  if(pass.length < 4){ msg.textContent = '❌ Password min 4 characters'; return; }
+  if(pass !== pass2){ msg.textContent = '❌ Passwords match nahi kar rahe'; return; }
+
+  const users = getUsers();
+  if(users[user.toLowerCase()]){ msg.textContent = '❌ Ye username already exists'; return; }
+
+  users[user.toLowerCase()] = {
+    name: name,
+    username: user,
+    passHash: hashPass(pass),
+    state: createUserState(),
+    createdAt: Date.now()
+  };
+  saveUsers(users);
+
+  msg.className = 'login-msg success';
+  msg.textContent = '✅ Account ban gaya! Ab login karo...';
+  playLogin();
+
+  setTimeout(()=>{
+    $('tabLogin').click();
+    $('loginUser').value = user;
+    $('loginPass').value = '';
+    $('loginPass').focus();
+    msg.textContent = '';
+  }, 1200);
+}
+
+function login(){
+  const user = $('loginUser').value.trim();
+  const pass = $('loginPass').value;
+  const msg = $('loginMsg');
+
+  msg.className = 'login-msg error';
+  if(!user || !pass){ msg.textContent = '❌ Username aur password dono likho'; return; }
+
+  const users = getUsers();
+  const u = users[user.toLowerCase()];
+  if(!u){ msg.textContent = '❌ User nahi mila. Sign up karo pehle'; return; }
+  if(u.passHash !== hashPass(pass)){ msg.textContent = '❌ Password galat hai'; return; }
+
+  // Login success
+  localStorage.setItem(CURRENT_KEY, user.toLowerCase());
+  playLogin();
+  msg.className = 'login-msg success';
+  msg.textContent = '✅ Login successful!';
+  setTimeout(()=>enterApp(u), 400);
+}
+
+function guestLogin(){
+  const users = getUsers();
+  let guestKey = 'guest';
+  if(!users[guestKey]){
+    users[guestKey] = {
+      name: 'Guest User',
+      username: 'guest',
+      passHash: '',
+      state: createUserState(),
+      createdAt: Date.now(),
+      isGuest: true
+    };
+    saveUsers(users);
+  }
+  localStorage.setItem(CURRENT_KEY, guestKey);
+  playLogin();
+  enterApp(users[guestKey]);
+}
+
+function logout(){
+  if(state) saveState();
+  localStorage.removeItem(CURRENT_KEY);
+  currentUser = null;
+  state = null;
+  $('loginScreen').classList.remove('hidden');
+  $('loginUser').value = '';
+  $('loginPass').value = '';
+  $('loginMsg').textContent = '';
+  $('loginMsg').className = 'login-msg';
+  showToast('👋 Logout ho gaya. Phir milte hain!');
+  playTick();
+}
+
+/* ============= STATE MANAGEMENT ============= */
+let currentUser = null;   // username key
+let state = null;         // user's state object
+let lastTick = Date.now();
+let tickCounter = 0;
+let tickInterval = null;
+
+function saveState(){
+  if(!currentUser || !state) return;
+  const users = getUsers();
+  if(users[currentUser]){
+    users[currentUser].state = state;
+    saveUsers(users);
+  }
+}
+
+function loadState(username){
+  const users = getUsers();
+  const u = users[username];
+  if(!u) return null;
+  // Ensure all fields exist (for backwards compatibility)
+  const s = u.state || {};
+  return {
+    balance: s.balance ?? 0,
+    totalEarned: s.totalEarned ?? 0,
+    withdrawn: s.withdrawn ?? 0,
+    startTime: s.startTime ?? Date.now(),
+    history: s.history ?? [],
+    selectedMethod: s.selectedMethod ?? null,
+    isGuest: u.isGuest ?? false
+  };
+}
+
+/* ============= ENTER APP ============= */
+function enterApp(userObj){
+  currentUser = userObj.username.toLowerCase();
+  state = loadState(currentUser);
+
+  // UI update
+  $('loginScreen').classList.add('hidden');
+  $('userName').textContent = userObj.name;
+  $('userAvatar').textContent = (userObj.name[0] || 'U').toUpperCase();
+  $('welcomeMsg').textContent = `👋 Welcome, ${userObj.name}!`;
+  if(state.isGuest){
+    $('welcomeMsg').textContent = `👋 Welcome, Guest! (Login karo apna data save karne ke liye)`;
+  }
+
+  // Re-init
+  lastTick = Date.now();
+  renderMethods();
+  renderHistory();
+  renderStats();
+  $('bigBalance').textContent = fmtFull(state.balance);
+  $('navBalance').textContent = fmtBig(state.balance);
+
+  if(tickInterval) clearInterval(tickInterval);
+  tickInterval = setInterval(tick, 100);
+
+  showToast(`🎉 Welcome ${userObj.name}! Unlimited money shuru!`);
+}
+
+/* ============= WITHDRAWAL METHODS ============= */
+const METHODS = [
+  { id:'binance',  name:'Binance',      logo:'🟡', tag:'Crypto (USDT)' },
+  { id:'easypaisa',name:'EasyPaisa',    logo:'🟢', tag:'Mobile Wallet' },
+  { id:'jazzcash', name:'JazzCash',     logo:'🔴', tag:'Mobile Wallet' },
+  { id:'paypal',   name:'PayPal',       logo:'🔵', tag:'Global' },
+  { id:'bank',     name:'Bank Transfer',logo:'🏦', tag:'IBAN / Account' },
+  { id:'usdt',     name:'USDT (TRC20)', logo:'💎', tag:'Crypto' }
+];
+
+function renderMethods(){
+  const grid = $('methodGrid');
+  grid.innerHTML = METHODS.map(m => `
+    <div class="method ${state.selectedMethod===m.id?'selected':''}" data-id="${m.id}">
+      <span class="logo">${m.logo}</span>
+      <div class="name">${m.name}</div>
+      <div class="tag">${m.tag}</div>
+    </div>
+  `).join('');
+  grid.querySelectorAll('.method').forEach(el=>{
+    el.onclick = () => {
+      state.selectedMethod = el.dataset.id;
+      saveState();
+      renderMethods();
+      playTick();
+    };
+  });
+}
+
+/* ============= WITHDRAW ============= */
+function withdraw(){
+  const methodId = state.selectedMethod;
+  if(!methodId){ playError(); showToast('❌ Pehle method choose karo!'); return; }
+  const account = $('accountInput').value.trim();
+  if(!account){ playError(); showToast('❌ Account likho!'); return; }
+  const amtStr = $('amountInput').value.trim();
+  if(!amtStr){ playError(); showToast('❌ Amount likho!'); return; }
+  let amount = parseFloat(amtStr);
+  if(!isFinite(amount) || amount <= 0){ playError(); showToast('❌ Sahi amount likho!'); return; }
+  if(amount > state.balance){
+    playError();
+    showToast('❌ Balance kam hai! Thoda wait karo 🚀');
+    return;
+  }
+
+  const method = METHODS.find(m=>m.id===methodId);
+  const txId = 'SB' + Date.now().toString(36).toUpperCase() + Math.random().toString(36).slice(2,8).toUpperCase();
+
+  state.balance -= amount;
+  state.withdrawn += amount;
+  state.history.unshift({
+    id: txId,
+    method: method.name,
+    logo: method.logo,
+    account: account,
+    amount: amount,
+    time: Date.now()
+  });
+  if(state.history.length > 50) state.history = state.history.slice(0, 50);
+
+  saveState();
+  $('accountInput').value = '';
+  $('amountInput').value = '';
+  renderHistory();
+  renderStats();
+  playSuccess();
+  launchConfetti();
+
+  $('modalAmt').textContent = fmtBig(amount);
+  $('modalTx').textContent = 'TX: ' + txId + ' • ' + method.name;
+  $('modalOverlay').classList.add('show');
+}
+
+function closeModal(){
+  $('modalOverlay').classList.remove('show');
+}
+
+/* ============= RENDER ============= */
+function renderHistory(){
+  const list = $('histList');
+  if(!state || state.history.length === 0){
+    list.innerHTML = `<div class="hist-empty"><span class="big">📭</span>Abhi tak koi withdrawal nahi hui.<br>Upar se kuch paisa nikaalo!</div>`;
+    return;
+  }
+  list.innerHTML = state.history.map(h=>`
+    <div class="hist-item">
+      <span class="ico">${h.logo}</span>
+      <div class="info">
+        <strong>${h.method}</strong>
+        <small>${h.account} • ${new Date(h.time).toLocaleString()}</small>
+      </div>
+      <div class="amt">${fmtBig(h.amount)}</div>
+    </div>
+  `).join('');
+}
+
+function renderStats(){
+  if(!state) return;
+  $('statEarned').textContent = fmtBig(state.totalEarned);
+  $('statWithdrawn').textContent = fmtBig(state.withdrawn);
+  $('statTime').textContent = fmtTime(Date.now() - state.startTime);
+}
+
+/* ============= MAIN TICK ============= */
+function tick(){
+  if(!state) return;
+  const now = Date.now();
+  const elapsed = (now - lastTick) / 1000;
+  lastTick = now;
+
+  const earned = PER_SECOND * elapsed;
+  state.balance += earned;
+  state.totalEarned += earned;
+
+  $('bigBalance').textContent = fmtFull(state.balance);
+  $('navBalance').textContent = fmtBig(state.balance);
+  $('statEarned').textContent = fmtBig(state.totalEarned);
+  $('statWithdrawn').textContent = fmtBig(state.withdrawn);
+  $('statTime').textContent = fmtTime(now - state.startTime);
+
+  tickCounter++;
+  if(tickCounter % 10 === 0){
+    $('bigBalance').classList.add('tick');
+    setTimeout(()=>$('bigBalance').classList.remove('tick'), 120);
+    playTick();
+  }
+  if(tickCounter % 20 === 0){
+    saveState();
+  }
+}
+
+/* ============= TAB SWITCH ============= */
+$('tabLogin').onclick = () => {
+  $('tabLogin').classList.add('active');
+  $('tabSignup').classList.remove('active');
+  $('loginForm').style.display = 'block';
+  $('signupForm').style.display = 'none';
+  playTick();
+};
+$('tabSignup').onclick = () => {
+  $('tabSignup').classList.add('active');
+  $('tabLogin').classList.remove('active');
+  $('signupForm').style.display = 'block';
+  $('loginForm').style.display = 'none';
+  playTick();
+};
+
+/* ============= EVENT LISTENERS ============= */
+$('loginBtn').onclick = login;
+$('signupBtn').onclick = signup;
+$('guestBtn').onclick = guestLogin;
+$('logoutBtn').onclick = logout;
+$('withdrawBtn').onclick = withdraw;
+$('modalOverlay').onclick = (e)=>{ if(e.target.id === 'modalOverlay') closeModal(); };
+
+document.querySelectorAll('.quick').forEach(btn=>{
+  btn.onclick = () => {
+    if(!state) return;
+    const v = btn.dataset.amt;
+    $('amountInput').value = v === 'MAX' ? Math.floor(state.balance) : v;
+    playTick();
+  };
+});
+
+// Enter key on login/signup
+['loginUser','loginPass'].forEach(id=>{
+  $(id).addEventListener('keypress', e=>{ if(e.key === 'Enter') login(); });
+});
+['signupName','signupUser','signupPass','signupPass2'].forEach(id=>{
+  $(id).addEventListener('keypress', e=>{ if(e.key === 'Enter') signup(); });
+});
+document.addEventListener('keydown', e=>{
+  if(e.key === 'Escape') closeModal();
+});
+
+/* ============= INIT ============= */
+// Check if already logged in
+(function init(){
+  const savedUser = localStorage.getItem(CURRENT_KEY);
+  if(savedUser){
+    const users = getUsers();
+    if(users[savedUser]){
+      // Re-login
+      enterApp(users[savedUser]);
+      return;
+    }
+  }
+  // Show login screen
+  $('loginScreen').classList.remove('hidden');
+})();
+
+window.addEventListener('beforeunload', ()=>{
+  if(state) saveState();
+});
+</script>
+</body>
+</html>
