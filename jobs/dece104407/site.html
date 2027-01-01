@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Image to PDF - Create by Ahad</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{min-height:100vh;background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);display:flex;align-items:center;justify-content:center;padding:20px}
+.card{background:rgba(255,255,255,.95);width:100%;max-width:520px;padding:35px 25px;border-radius:20px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.logo{width:70px;height:70px;margin:auto;background:linear-gradient(135deg,#ff416c,#ff4b2b);color:white;font-size:32px;font-weight:bold;display:flex;align-items:center;justify-content:center;border-radius:18px}
+h1{margin-top:15px;color:#222;font-size:30px}
+.sub{color:#777;margin:5px 0 25px}
+.upload{border:2px dashed #ff4b2b;border-radius:15px;padding:30px 15px;cursor:pointer;background:#fff5f5;transition:.3s}
+.upload:hover{background:#ffecec}
+.upload b{color:#ff4b2b;font-size:18px}
+.upload p{color:#888;font-size:14px;margin-top:5px}
+input{display:none}
+#preview{max-width:100%;max-height:350px;margin-top:20px;border-radius:12px;box-shadow:0 10px 25px rgba(0,0,0,.2);display:none}
+button{width:100%;margin-top:20px;padding:15px;border:none;border-radius:12px;background:linear-gradient(135deg,#ff416c,#ff4b2b);color:white;font-size:17px;font-weight:bold;cursor:pointer;transition:.3s}
+button:hover{transform:translateY(-2px);box-shadow:0 10px 20px rgba(255,75,43,.4)}
+.footer{margin-top:25px;color:#999;font-size:14px}
+.footer b{color:#ff4b2b}
+</style>
+</head>
+<body>
+
+<div class="card">
+<div class="logo">PDF</div>
+<h1>Image to PDF</h1>
+<p class="sub">Convert your image into PDF in one click</p>
+
+<label class="upload" for="file">
+<b>📁 Select Image</b>
+<p>JPG, PNG, JPEG supported</p>
+</label>
+<input type="file" id="file" accept="image/*">
+
+<img id="preview">
+
+<button onclick="makePDF()">⬇ Download PDF</button>
+
+<div class="footer">Create by <b>Ahad</b></div>
+</div>
+
+<script>
+let imgData="";
+document.getElementById('file').onchange=function(e){
+let reader=new FileReader();
+reader.onload=function(){
+imgData=reader.result;
+let img=document.getElementById('preview');
+img.src=imgData;
+img.style.display="block";
+}
+reader.readAsDataURL(e.target.files[0]);
+}
+
+function makePDF(){
+if(!imgData){alert("Pehle image select karo");return;}
+const {jsPDF}=window.jspdf;
+let pdf=new jsPDF();
+let img=new Image();
+img.src=imgData;
+img.onload=function(){
+let w=pdf.internal.pageSize.getWidth();
+let h=img.height*w/img.width;
+if(h>pdf.internal.pageSize.getHeight()){
+h=pdf.internal.pageSize.getHeight();
+w=img.width*h/img.height;
+}
+pdf.addImage(imgData,'JPEG',0,0,w,h);
+pdf.save("Ahad-CV.pdf");
+}
+}
+</script>
+</body>
+</html>
